@@ -1,0 +1,60 @@
+ConvoCore Backend Setup (PostgreSQL + pgAdmin)
+
+1) Prerequisites
+- PostgreSQL installed and running
+- pgAdmin installed
+- Node.js + npm installed
+
+2) Create Database in pgAdmin
+- Open pgAdmin and connect to your local PostgreSQL server.
+- Right click Databases -> Create -> Database.
+- Database name: Convocore
+- Save.
+
+3) Enable Required Extension
+Open Query Tool for database Convocore and run:
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+4) Run SQL Scripts (in order)
+In pgAdmin Query Tool, run:
+1. backend/schema.sql
+2. backend/query.sql
+3. (optional) backend/anomalies.sql
+
+5) Create Backend Environment File
+Inside backend folder, create .env file:
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_postgres_password
+DB_NAME=Convocore
+JWT_SECRET=your_jwt_secret_here
+PORT=4000
+
+6) Install and Run Backend
+From project root:
+
+cd backend
+npm install
+npm run dev
+
+Backend starts at:
+http://localhost:4000
+
+7) Run Frontend
+From project root:
+
+cd frontend
+npm install
+npm run dev
+
+Frontend starts at:
+http://localhost:8080
+
+8) Optional Demo Endpoint for Constraint Errors
+After backend starts, call:
+POST http://localhost:4000/api/demo/normalized-constraints
+
+This returns FK/UNIQUE/CHECK constraint test results for demonstration.
